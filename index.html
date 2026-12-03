@@ -693,6 +693,7 @@
         <button class="mini" onclick="exportWeekPDF(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 19h14"/></svg> PDF de la semana</button>
         <button class="mini" onclick="printAllWeekReceipts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M6 3h12v18l-3-1.6-3 1.6-3-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg> Recibos de la semana</button>
       </div>
+      <div id="descSemBar"></div>
       <div class="setpills" id="weekFilter"></div>
       <div id="empList"></div>
     </section>
@@ -952,7 +953,7 @@ var BUILTIN_CLOUD = {
   space: 'principal',
   cfg: '{ "apiKey":"AIzaSyCQq_UHVhDXX2vTzMAY6ydgq7gaZcrjc2A", "authDomain":"contax-sistemas.firebaseapp.com", "projectId":"contax-sistemas", "storageBucket":"contax-sistemas.firebasestorage.app", "messagingSenderId":"110271075680", "appId":"1:110271075680:web:c12ce2fefb8ed97fa03a05", "measurementId":"G-JWF6ES2C4C" }'
 };
-var APP_VERSION = 'v67';
+var APP_VERSION = 'v68';
 
 /* ================= PERMISOS ================= */
 function isAdmin(){ return !!(session && session.level==='admin'); }
@@ -1426,11 +1427,14 @@ function getEntry(wk, empId, create){
 }
 /* Ganado de un día: feriado = todo el día se paga doble (horas y extras). */
 function dayGan(c,r,re){ c=c||{}; return (num(c.h)*r+num(c.e)*re)*(c.fer?2:1)-num(c.x); }
+/* Descuento de la semana: lo pone un administrador a varias personas a la vez, con motivo. Va en la semana (no en un día): entry.ds=[{g,m,mot,f,por}] */
+function descSemTotal(e){ return r2(((e&&e.ds)||[]).reduce(function(a,x){ return a+num(x.m); },0)); }
 function calc(entry, branch){
   var rr=entryRates(entry, branch);
   var r = rr.r, re = rr.re;
   var hrs=0,ext=0,desc=0,dayPay=0,ganado=0;
   (entry.d||[]).forEach(function(c){ hrs+=num(c.h); ext+=num(c.e); desc+=num(c.x); dayPay+=num(c.pm); ganado+=dayGan(c,r,re); });
+  var dsem=descSemTotal(entry); ganado-=dsem;
   var pagado=dayPay+(entry.p||[]).reduce(function(s,p){return s+num(p.m)},0);
   var saldo=ganado-pagado;
   var estado;
@@ -1438,7 +1442,7 @@ function calc(entry, branch){
   else if(saldo<=0.009) estado='PAGADO';
   else if(pagado>0.009) estado='PARCIAL';
   else estado='PENDIENTE';
-  return {hrs:hrs,ext:ext,desc:desc,r:r,re:re,ganado:ganado,pagado:pagado,saldo:saldo,estado:estado};
+  return {dsem:dsem,hrs:hrs,ext:ext,desc:desc,r:r,re:re,ganado:ganado,pagado:pagado,saldo:saldo,estado:estado};
 }
 function activeEmps(branch){
   return Object.keys(DB.employees)
@@ -1527,6 +1531,9 @@ function renderWeek(){
     statHTML('Pagado', bs(GP),'p')+
     statHTML('Saldo a pagar', bs(GS),'s');
   renderPendAlert();
+  var dsb=document.getElementById('descSemBar'); if(dsb){ var gr=descSemGrupos(wk);
+    dsb.innerHTML=(isAdmin()?'<div class="exbar" style="margin-top:0"><button class="mini acc" onclick="openDescSem()">Descuento de la semana</button></div>':'')+
+      gr.map(function(g){ return '<div class="note dsaviso" style="background:#fdecea;color:#7a1d16;border-radius:10px;padding:8px 12px;margin:6px 0"><b>Descuento de la semana:</b> '+esc(g.mot)+' · '+g.n+' persona'+(g.n>1?'s':'')+' · total '+bs(g.t)+(isAdmin()?' <button class="mini" onclick="openDescSem(\''+g.g+'\')">Ver / editar</button>':'')+'</div>'; }).join(''); }
 }
 function statHTML(k,v,cls){ return '<div class="stat '+cls+'"><div class="k">'+k+'</div><div class="v mono">'+cuad(v)+'</div></div>'; }
 
@@ -1639,6 +1646,11 @@ function empBodyHTML(id, entry, c, wk){
   if(anyUnpaid && !roleRO){
     h+='<div class="payall"><input class="fld" type="date" id="payallf_'+id+'" value="'+today()+'"><button class="mini" onclick="payAllDays(\''+id+'\',this)">Pagar todo lo pendiente con esta fecha</button></div>';
   }
+  if((ent.ds||[]).length){
+    h+='<div class="divider"></div><div class="note" style="font-weight:700;color:var(--ink2);margin-bottom:6px">Descuento de la semana</div>';
+    ent.ds.forEach(function(x){ h+='<div class="payrow dsrow"><span class="pf">'+fmtDate(x.f)+'</span><span class="pm mono" style="color:#b3261e">− '+bs(x.m)+'</span><span class="pn"><b>Motivo:</b> '+esc(x.mot||'')+(x.por?' <span class="porchip">por '+esc(x.por)+'</span>':'')+'</span>'+(admin?'<button class="del" title="Quitar este descuento a esta persona" onclick="delDescSem(\''+id+'\',\''+x.g+'\')">✕</button>':'')+'</div>'; });
+    h+='<div class="note" style="margin-top:4px">Ya está restado del saldo. No es de un día en especial: es de toda la semana.</div>';
+  }
   if((ent.p||[]).length){
     h+='<div class="divider"></div><div class="note" style="font-weight:700;color:var(--ink2);margin-bottom:6px">Otros pagos (de caja o generales)</div>';
     ent.p.forEach(function(p,idx){ h+='<div class="payrow"><span class="pf">'+fmtDate(p.f)+'</span><span class="pm mono">'+bs(p.m)+'</span><span class="pn">'+esc(p.n||'')+(p.por?' <span class="porchip">por '+esc(p.por)+'</span>':'')+' '+origenPagoHTML(p)+'</span>'+(admin?'<button class="del" onclick="delPay(\''+id+'\','+idx+')">✕</button>':'')+'</div>'; });
@@ -1648,6 +1660,42 @@ function empBodyHTML(id, entry, c, wk){
   h+='</div>';
   return h;
 }
+/* ---- Descuento de la semana (ventana) ---- */
+function descSemGrupos(wk){ var G={}, out=[]; Object.keys(DB.weeks[wk]||{}).forEach(function(id){ ((DB.weeks[wk][id]||{}).ds||[]).forEach(function(x){ var g=G[x.g]; if(!g){ g=G[x.g]={g:x.g,mot:x.mot,f:x.f,por:x.por,n:0,t:0,emps:{}}; out.push(g); } g.n++; g.t=r2(g.t+num(x.m)); g.emps[id]=num(x.m); }); }); return out; }
+var dsEd=null;
+function openDescSem(gid){
+  if(!isAdmin()) return; var wk=weekKey(curMonday), g=gid?descSemGrupos(wk).filter(function(x){return x.g===gid;})[0]:null;
+  dsEd={wk:wk, g:g?g.g:('ds'+Date.now().toString(36)), nuevo:!g};
+  var sun=addDays(curMonday,6), h='<h3 style="margin:0 0 4px">Descuento de la semana</h3><div class="note" style="margin-bottom:10px">Semana del '+fmtDate(isoLocal(curMonday))+' al '+fmtDate(isoLocal(sun))+'. Se resta del saldo de la semana (no de un día) y los cajeros ven el motivo.</div>';
+  h+='<label class="note">Motivo (lo verán los cajeros)</label><input class="fld" id="dsMot" style="width:100%;margin-bottom:8px" placeholder="Ej.: Faltante de caja del 25/11" value="'+esc(g?g.mot:'')+'">';
+  h+='<div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:8px"><div><label class="note">Monto para cada persona (Bs)</label><br><input class="fld mono" id="dsMonto" inputmode="decimal" style="width:130px" placeholder="0,00"></div><button class="mini" onclick="dsAplicarMonto()">Poner a los marcados</button><button class="mini" onclick="dsMarcar(1)">Marcar a todos</button><button class="mini" onclick="dsMarcar(0)">Quitar marcas</button></div>';
+  h+='<div style="max-height:50vh;overflow:auto;border:1px solid var(--line,#ddd);border-radius:10px;padding:4px 8px">';
+  shownBranches().forEach(function(bid){ var emps=activeEmps(bid); if(!emps.length) return;
+    h+='<div class="note" style="font-weight:700;margin:8px 0 4px">'+esc(branchName(bid))+'</div>';
+    emps.forEach(function(id){ var m=g&&g.emps[id]!=null?g.emps[id]:''; h+='<label style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" class="dsChk" data-id="'+id+'"'+(m!==''?' checked':'')+' onchange="dsChk(this)"><span style="flex:1">'+esc(empName(DB.employees[id]))+' <span class="note">'+esc(cargoDe(id))+'</span></span><input class="fld mono dsM" data-id="'+id+'" inputmode="decimal" style="width:100px" placeholder="0,00" value="'+(m!==''?trim(m):'')+'" oninput="dsMonInput(this)"></label>'; });
+  });
+  h+='</div><div id="dsTot" class="note" style="margin:8px 0;font-weight:700"></div>';
+  h+='<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">'+(g?'<button class="mini" style="color:#b3261e" onclick="dsQuitarTodo()">Quitar este descuento a todos</button>':'')+'<button class="mini" onclick="closeModal()">Cancelar</button><button class="mini acc" onclick="dsGuardar(this)">Guardar descuento</button></div>';
+  openModal(h,true); dsTotal();
+}
+function dsChk(el){ var m=document.querySelector('.dsM[data-id="'+el.dataset.id+'"]'); if(el.checked && !num(m.value)){ var gm=num(document.getElementById('dsMonto').value); if(gm) m.value=trim(gm); } if(!el.checked) m.value=''; dsTotal(); }
+function dsMonInput(el){ var c=document.querySelector('.dsChk[data-id="'+el.dataset.id+'"]'); c.checked=num(el.value)>0; dsTotal(); }
+function dsMarcar(on){ var gm=num(document.getElementById('dsMonto').value); document.querySelectorAll('.dsChk').forEach(function(c){ c.checked=!!on; var m=document.querySelector('.dsM[data-id="'+c.dataset.id+'"]'); if(!on) m.value=''; else if(!num(m.value) && gm) m.value=trim(gm); }); dsTotal(); }
+function dsAplicarMonto(){ var gm=num(document.getElementById('dsMonto').value); if(!(gm>0)){ toast('Escribe el monto'); return; } var n=0; document.querySelectorAll('.dsChk').forEach(function(c){ if(c.checked){ document.querySelector('.dsM[data-id="'+c.dataset.id+'"]').value=trim(gm); n++; } }); if(!n) toast('Primero marca a las personas'); dsTotal(); }
+function dsLeer(){ var o={}; document.querySelectorAll('.dsChk').forEach(function(c){ var m=num(document.querySelector('.dsM[data-id="'+c.dataset.id+'"]').value); if(c.checked && m>0) o[c.dataset.id]=r2(m); }); return o; }
+function dsTotal(){ var o=dsLeer(), n=Object.keys(o).length, t=0; for(var k in o) t+=o[k]; var el=document.getElementById('dsTot'); if(el) el.textContent=n?(n+' persona'+(n>1?'s':'')+' · total '+bs(t)):'Nadie marcado todavía'; }
+function dsQuitarGrupo(wk,g){ Object.keys(DB.weeks[wk]||{}).forEach(function(id){ var en=DB.weeks[wk][id]; if(en&&en.ds){ en.ds=en.ds.filter(function(x){ return x.g!==g; }); if(!en.ds.length) delete en.ds; } }); }
+function dsGuardar(btn){
+  if(!isAdmin()||!dsEd) return; var mot=String(document.getElementById('dsMot').value||'').trim(), o=dsLeer();
+  if(mot.length<5){ toast('Escribe el motivo (los cajeros lo verán)'); document.getElementById('dsMot').focus(); return; }
+  if(!Object.keys(o).length){ toast('Marca al menos a una persona y su monto'); return; }
+  var wk=dsEd.wk, prev=descSemGrupos(wk).filter(function(x){return x.g===dsEd.g;})[0], f=prev?prev.f:today(), por=operadorNombre();
+  dsQuitarGrupo(wk,dsEd.g);
+  Object.keys(o).forEach(function(id){ var en=getEntry(wk,id,true); en.ds=en.ds||[]; en.ds.push({g:dsEd.g,m:o[id],mot:mot,f:f,por:por}); });
+  saveLocal(); closeModal(); dsEd=null; renderWeek(); toast('Descuento guardado ('+Object.keys(o).length+' persona'+(Object.keys(o).length>1?'s':'')+')');
+}
+function dsQuitarTodo(){ if(!isAdmin()||!dsEd) return; if(!confirm('¿Quitar este descuento a todas las personas de esta semana?')) return; dsQuitarGrupo(dsEd.wk,dsEd.g); saveLocal(); closeModal(); dsEd=null; renderWeek(); toast('Descuento quitado'); }
+function delDescSem(id,g){ if(!isAdmin()) return; if(!confirm('¿Quitar el descuento de la semana a '+empName(DB.employees[id])+'?')) return; var en=getEntry(weekKey(curMonday),id,false); if(en&&en.ds){ en.ds=en.ds.filter(function(x){return x.g!==g;}); if(!en.ds.length) delete en.ds; } saveLocal(); renderWeek(); toast('Descuento quitado'); }
 function dayGanadoOf(id,i){ var e=getEntry(weekKey(curMonday),id,false); var c=e.d[i]||{}; var rr=entryRates(e,empBranch(id)); return dayGan(c,rr.r,rr.re); }
 function dayFullyPaid(id,i){ var e=getEntry(weekKey(curMonday),id,false); var c=e.d[i]||{}; if(!(num(c.pm)>0 && c.pf)) return false; return num(c.pm) >= dayGanadoOf(id,i)-0.009 && dayGanadoOf(id,i)>0.009; }
 function canEditDay(id,i){ if(isAdmin()) return true; if(!canEdit()) return false; return !dayFullyPaid(id,i); }
@@ -1683,7 +1731,8 @@ function payAllDays(id,btn){
   if(faltaDato(id)) return;
   var e=getEntry(weekKey(curMonday),id,true);
   var rr=entryRates(e,empBranch(id)), r=rr.r, re=rr.re, n=0;
-  for(var i=0;i<7;i++){ var c=e.d[i]||{h:0,e:0,x:0}; var dg=dayGan(c,r,re); var rem=dg-num(c.pm); if(rem>0.009){ e.d[i]=c; c.pm=num(c.pm)+rem; c.pf=f; c.pmPor=operadorNombre(); n++; } }
+  var tope=r2(calc(e,empBranch(id)).saldo);   // descuentos y pagos sueltos de la semana ya restados
+  for(var i=0;i<7 && tope>0.009;i++){ var c=e.d[i]||{h:0,e:0,x:0}; var dg=dayGan(c,r,re); var rem=Math.min(r2(dg-num(c.pm)),tope); if(rem>0.009){ e.d[i]=c; c.pm=r2(num(c.pm)+rem); c.pf=f; c.pmPor=operadorNombre(); tope=r2(tope-rem); n++; } }
   if(!n){ toast('No hay días pendientes'); return; }
   btnBusy(btn,'Pagando…');
   withLoader('Guardando pagos…', function(){
@@ -3986,7 +4035,7 @@ function diasPendientes(empId, hasta, filaExcl){
   var out=[];
   Object.keys(DB.weeks||{}).sort().forEach(function(wk){
     var en=DB.weeks[wk][empId]; if(!en) return;
-    var rr=entryRates(en,emp.branch), extraP=(en.p||[]).reduce(function(a,p){ return a+num(p.m); },0);
+    var rr=entryRates(en,emp.branch), extraP=(en.p||[]).reduce(function(a,p){ return a+num(p.m); },0)+descSemTotal(en);
     for(var i=0;i<7;i++){
       var c=(en.d||[])[i]||{}, ds=isoLocal(addDays(parseISO(wk),i));
       var rem=dayGan(c,rr.r,rr.re)-num(c.pm); if(rem<=0.009) continue;
@@ -4811,6 +4860,7 @@ function personalRango(r){
         if(ds>=d1 && ds<=d2){ o.h+=num(c.h); o.ex+=num(c.e); o.g+=dayGan(c,rr.r,rr.re); }
         if(num(c.pm)>0 && c.pf>=d1 && c.pf<=d2){ var cjm=pmCaja(c); o.pc+=cjm; o.pj+=num(c.pm)-cjm; } }
       (e.p||[]).forEach(function(p){ if(p.f>=d1 && p.f<=d2){ if(p.origen==='caja') o.pc+=num(p.m); else o.pj+=num(p.m); } });
+      if(wk>=d1 && wk<=d2) o.g-=descSemTotal(e);
     }); });
   });
   return out;
