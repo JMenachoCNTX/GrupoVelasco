@@ -54,7 +54,7 @@ GRUPOVELASCO SRL (restaurantes). Sucursales en el código: Cine (cerrada), Memph
 - `index.html` — TODO el sistema en un solo archivo (≈3.200 líneas: HTML + CSS + JavaScript). Archivo grande: buscar con grep antes de editar.
 - `assets/nummeros/clasicos/` — fotos de los personajes "Clásicos" de la marca NUMMEROS.
 - `CNAME` — dominio propio.
-- La versión está en la variable `APP_VERSION` dentro de `index.html` (hoy `v69`) y se muestra en el login.
+- La versión está en la variable `APP_VERSION` dentro de `index.html` (hoy `v70`) y se muestra en el login.
 
 ## Dónde se guardan los datos
 - **Firebase Firestore**, proyecto `contax-sistemas` (configuración incluida en `index.html`, variable `BUILTIN_CLOUD`):
