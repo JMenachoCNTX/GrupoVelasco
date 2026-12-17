@@ -609,6 +609,94 @@
   .acc .na-pista,.btn .na-pista{stroke:rgba(255,255,255,.4)}
   .acc .na-arco,.btn .na-arco,.acc .na-n path,.btn .na-n path{stroke:#fff; fill:#fff}
   .btnbusy{pointer-events:none; opacity:.95}
+  /* ===== v71 · Estética del Portal / Panel: botones píldora, interruptor de tema, barra de abajo oscura con perillas, pestañas, tablas, recuadros, ventanas, avisos y vacíos ===== */
+  .btn{border-radius:999px; transition:background .15s,transform .15s,box-shadow .15s}
+  .btn:hover:not(:disabled){background:#2E6B5A; transform:translateY(-1px); box-shadow:0 6px 16px rgba(35,83,71,.28)}
+  .btn:active{transform:none; box-shadow:none}
+  .btn.sec{background:#DAF1DE; border-color:#8EB69B; color:#163832}
+  .btn.sec:hover:not(:disabled){background:#CBEAD2; border-color:#6F9A7D; box-shadow:0 6px 14px rgba(35,83,71,.14)}
+  .mini{border-radius:999px; transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+  .mini:not(.acc){background:#DAF1DE; border-color:#8EB69B; color:#163832}
+  .mini:not(.acc):hover:not(:disabled){background:#CBEAD2; border-color:#6F9A7D; transform:translateY(-1px); box-shadow:0 6px 14px rgba(35,83,71,.14)}
+  .mini.acc:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 6px 16px rgba(35,83,71,.28)}
+  :root[data-theme="dark"] .btn.sec,:root[data-theme="dark"] .mini:not(.acc){background:#132f2a; border-color:#235347; color:#daf1de}
+  :root[data-theme="dark"] .btn.sec:hover,:root[data-theme="dark"] .mini:not(.acc):hover{background:#1D4A41; border-color:#8EB69B}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .btn.sec,:root:not([data-theme="light"]) .mini:not(.acc){background:#132f2a; border-color:#235347; color:#daf1de}
+    :root:not([data-theme="light"]) .btn.sec:hover,:root:not([data-theme="light"]) .mini:not(.acc):hover{background:#1D4A41; border-color:#8EB69B}
+  }
+  .logout{border-radius:999px; transition:background .15s}
+  .fld:focus{border-color:#235347; box-shadow:0 0 0 3px rgba(35,83,71,.15)}
+  select.fld,.ctrls select{appearance:none; -webkit-appearance:none; padding-right:34px; cursor:pointer; background-repeat:no-repeat; background-position:right 12px center;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23235347' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .ctrls select{border-radius:999px; padding-left:14px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238EB69B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .weeknav button{border-radius:50%}
+  /* Interruptor claro / oscuro */
+  #themeBtn.tema-sw{position:relative; width:58px; height:32px; border-radius:999px; border:1px solid #8EB69B; background:#DAF1DE; padding:0!important; flex:none; transition:background .2s,border-color .2s}
+  #themeBtn .tema-sw-k{position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; color:#B7791F; display:grid; place-items:center; box-shadow:0 2px 6px rgba(5,31,32,.25); transition:transform .25s cubic-bezier(.2,.8,.3,1),background .2s,color .2s}
+  #themeBtn .tema-sw-k svg{width:14px; height:14px}
+  #themeBtn.tema-sw[aria-checked="true"]{background:#051F20; border-color:#235347}
+  #themeBtn.tema-sw[aria-checked="true"] .tema-sw-k{transform:translateX(26px); background:#8EB69B; color:#051F20}
+  /* Barra de abajo oscura: el ícono en una perilla y la elegida en verde claro */
+  nav.tabs{background:#0B2B26; border-top:1px solid rgba(142,182,155,.15); box-shadow:0 -6px 20px rgba(5,31,32,.18); padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  nav.tabs button{color:#8EB69B; padding:4px 2px 5px; gap:2px}
+  nav.tabs button .ic{display:grid; place-items:center; width:34px; height:28px; border-radius:999px; transition:background .15s,color .15s}
+  nav.tabs button:hover .ic{background:rgba(142,182,155,.14)}
+  nav.tabs button.on{color:#DAF1DE}
+  nav.tabs button.on::before{display:none}
+  nav.tabs button.on .ic{background:#DAF1DE; color:#0B2B26; box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  /* Pestañas segmentadas */
+  .calviews{background:#DAF1DE; border:1px solid #8EB69B; border-radius:999px}
+  .calviews button{border-radius:999px; color:#163832; transition:background .15s,color .15s}
+  .calviews button:hover:not(.on){background:rgba(35,83,71,.08)}
+  .calviews button.on{background:#235347; color:#fff; box-shadow:0 2px 8px rgba(35,83,71,.3)}
+  .setpills button{border-radius:999px; transition:background .15s,border-color .15s}
+  .setpills button:hover:not(.on){border-color:#8EB69B}
+  .setpills button.on{box-shadow:0 2px 8px rgba(35,83,71,.3)}
+  :root[data-theme="dark"] .calviews{background:#132f2a; border-color:#235347} :root[data-theme="dark"] .calviews button{color:#daf1de} :root[data-theme="dark"] .calviews button.on{background:#8EB69B; color:#051F20}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .calviews{background:#132f2a; border-color:#235347} :root:not([data-theme="light"]) .calviews button{color:#daf1de} :root:not([data-theme="light"]) .calviews button.on{background:#8EB69B; color:#051F20} }
+  /* Tablas: títulos oscuros y fila resaltada */
+  .tbl{border-collapse:separate; border-spacing:0; border-radius:12px; overflow:clip}
+  .tbl th{background:#163832; color:#fff; font-family:"Akshar","Century Gothic",sans-serif; font-weight:600; font-size:11.5px; letter-spacing:.08em; padding:10px 8px; border-bottom:0}
+  :root[data-theme="dark"] .tbl th{background:#051F20; color:#DAF1DE}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tbl th{background:#051F20; color:#DAF1DE} }
+  .tbl td{border-bottom-style:solid; border-bottom-color:var(--line)}
+  .tbl tbody tr{transition:background .12s}
+  .tbl tbody tr:hover>td{background:rgba(142,182,155,.16)}
+  /* Recuadros de números: línea de color arriba */
+  .stat,.hqc{position:relative; border-radius:16px; transition:transform .15s,box-shadow .15s,border-color .15s}
+  .stat::before,.hqc::before{content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:4px; border-radius:16px 16px 0 0; background:linear-gradient(90deg,#235347,#8EB69B)}
+  @media(max-width:520px){ .stat .v{font-size:16px} #themeBtn.tema-sw{width:48px; height:28px} #themeBtn .tema-sw-k{width:20px; height:20px} #themeBtn.tema-sw[aria-checked="true"] .tema-sw-k{transform:translateX(20px)} .topbar{gap:7px; padding:10px 10px} .topLogo{height:19px} .topLogoWrap{height:28px} }
+  nav.tabs button{min-width:0}
+  @media(max-width:520px){ nav.tabs{padding-left:2px; padding-right:2px} nav.tabs button .ic{width:30px; height:26px} nav.tabs button{font-size:8.5px; overflow:hidden} }
+  @media(max-width:440px){ .topbar > div:nth-child(2){display:none} }
+  .stat .v,.hqc .v{font-family:"Akshar","Century Gothic",sans-serif}
+  .hqc:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(5,31,32,.10); border-color:#8EB69B}
+  /* Ventanas emergentes */
+  .modalOverlay{background:rgba(5,31,32,.48); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+  .modalOverlay.on .modalCard{border-radius:18px; box-shadow:0 30px 80px -24px rgba(5,31,32,.55); animation:gvModalEntra .26s cubic-bezier(.2,.8,.3,1)}
+  @keyframes gvModalEntra{from{opacity:0; transform:translateY(14px) scale(.97)}}
+  /* Avisos en la esquina */
+  #gvAvisos{position:fixed; right:18px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:120; display:flex; flex-direction:column; gap:8px; align-items:flex-end; pointer-events:none}
+  .gv-av{position:relative; pointer-events:auto; display:flex; align-items:center; gap:10px; min-width:240px; max-width:min(380px,calc(100vw - 28px)); padding:11px 12px 13px; border-radius:14px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-left:5px solid #235347; box-shadow:0 14px 34px rgba(5,31,32,.2); font-size:14px; line-height:1.4; overflow:hidden; animation:gvAvEntra .28s cubic-bezier(.2,.8,.3,1)}
+  .gv-av i{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font:700 14px "Akshar",sans-serif; font-style:normal; background:#235347; color:#fff}
+  .gv-av span{flex:1}
+  .gv-av button{flex:none; width:26px; height:26px; border:0; border-radius:50%; background:transparent; color:var(--muted); font-size:18px; line-height:1}
+  .gv-av button:hover{background:var(--hover)}
+  .gv-av u{position:absolute; left:0; bottom:0; height:3px; width:100%; background:#8EB69B; transform-origin:left; animation:gvAvBarra linear forwards}
+  .gv-av:hover u{animation-play-state:paused}
+  .gv-av.err{border-left-color:var(--red)} .gv-av.err i{background:var(--red)} .gv-av.err u{background:var(--red); opacity:.45}
+  .gv-av.fuera{opacity:0; transform:translateX(30px); transition:opacity .25s,transform .25s}
+  @keyframes gvAvEntra{from{opacity:0; transform:translateY(12px) scale(.97)}}
+  @keyframes gvAvBarra{from{transform:scaleX(1)} to{transform:scaleX(0)}}
+  @media(max-width:620px){ #gvAvisos{left:12px; right:12px; align-items:stretch} .gv-av{max-width:none} }
+  /* Pantallas vacías con un clásico en un círculo */
+  .empty .vacio-img{display:block; width:100px; height:100px; margin:0 auto 12px; border-radius:50%; overflow:hidden; border:4px solid #DAF1DE; box-shadow:0 6px 18px rgba(5,31,32,.12); background:#DAF1DE}
+  .empty .vacio-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .empty .vacio-t{display:block; font-size:15px; font-weight:700; color:var(--ink); margin-bottom:4px}
+  .empty .vacio-p{display:block; font-size:12.5px; margin-top:4px}
+  .empty .cl{width:100px; height:100px; object-fit:cover; border-radius:50%; border:4px solid #DAF1DE; box-shadow:0 6px 18px rgba(5,31,32,.12)}
+  @media(prefers-reduced-motion:reduce){ .gv-av u,.modalOverlay.on .modalCard{animation:none} }
 </style>
 <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Telegram) -->
 <meta name="description" content="Pagos al personal y arqueos de caja de las sucursales.">
@@ -965,7 +1053,7 @@ var BUILTIN_CLOUD = {
   space: 'principal',
   cfg: '{ "apiKey":"AIzaSyCQq_UHVhDXX2vTzMAY6ydgq7gaZcrjc2A", "authDomain":"contax-sistemas.firebaseapp.com", "projectId":"contax-sistemas", "storageBucket":"contax-sistemas.firebasestorage.app", "messagingSenderId":"110271075680", "appId":"1:110271075680:web:c12ce2fefb8ed97fa03a05", "measurementId":"G-JWF6ES2C4C" }'
 };
-var APP_VERSION = 'v70';
+var APP_VERSION = 'v71';
 
 /* ================= PERMISOS ================= */
 function isAdmin(){ return !!(session && session.level==='admin'); }
@@ -1095,7 +1183,35 @@ function mondayOf(d){ var x=new Date(d); var day=(x.getDay()+6)%7; x.setDate(x.g
 function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
 function uid(){ return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function branchName(id){ var b=allBranchesArr().filter(function(x){return x.id===id;})[0]; return b?b.name:id; }
-function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show')},1900); }
+/* v71: avisos en la esquina (verde ✓ / rojo !), barrita de tiempo, pausa con el mouse y ✕; también reemplazan a alert() */
+function toast(msg,tipo){
+  var t=String(msg==null?'':msg).trim(); if(!t) return;
+  if(!tipo) tipo=/^(no se|no pud|no hay|error|falta|primero|elige|escribe|selecciona|debes|⚠)/i.test(t)?'err':'ok';
+  var cont=document.getElementById('gvAvisos'); if(!cont){ cont=document.createElement('div'); cont.id='gvAvisos'; cont.setAttribute('aria-live','polite'); document.body.appendChild(cont); }
+  while(cont.children.length>=4) cont.removeChild(cont.firstChild);
+  var ms=Math.min(10000,Math.max(3000,t.length*55)), el=document.createElement('div'), fuera=false;
+  el.className='gv-av '+tipo; el.setAttribute('role',tipo==='err'?'alert':'status');
+  el.innerHTML='<i>'+(tipo==='err'?'!':'✓')+'</i><span></span><button type="button" aria-label="Cerrar">×</button><u style="animation-duration:'+ms+'ms"></u>';
+  el.querySelector('span').textContent=t;
+  function quitar(){ if(fuera) return; fuera=true; el.classList.add('fuera'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },260); }
+  el.querySelector('button').onclick=quitar; el.querySelector('u').addEventListener('animationend',quitar);
+  cont.appendChild(el);
+}
+window.alert=function(m){ toast(m); };
+/* v71: pantallas vacías con un clásico de la marca en un círculo */
+function gvVacios(root){
+  (root||document).querySelectorAll('.empty:not([data-vacio])').forEach(function(e){
+    var txt=(e.textContent||'').trim();
+    if(!txt || /cargando|leyendo|buscando/i.test(txt)) return;
+    e.setAttribute('data-vacio','1'); if(e.querySelector('input,select,button,table,.cl')) return;
+    var filtro=/filtro|busca|coincid/i.test(txt);
+    e.insertAdjacentHTML('afterbegin','<span class="vacio-img"><img src="assets/nummeros/clasicos/'+(filtro?'arquimedes-pensando.jpg':'euclides-lentes.jpg')+'?v=44" alt="" loading="lazy"></span><span class="vacio-t">'+(filtro?'No encontramos coincidencias':'Aquí todavía no hay nada')+'</span>');
+    if(filtro) e.insertAdjacentHTML('beforeend','<span class="vacio-p">Prueba con otro filtro o búsqueda.</span>');
+  });
+}
+(function(){ function ini(){ gvVacios(); try{ new MutationObserver(function(){ gvVacios(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+    try{ var mq=window.matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',function(){ updateThemeUI(); }); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ini); else ini(); })();
 /* ---- Carga NUMMEROS ---- */
 function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 function showLoader(msg){ var o=document.getElementById('loadOverlay'); if(!o) return; var m=document.getElementById('loadMsg'); if(m) m.textContent=msg||'Cargando…'; o.classList.add('on'); }
@@ -1286,7 +1402,8 @@ function applyBrandLogos(){
 }
 function updateThemeUI(mode){
   mode=mode||getTheme();
-  var b=document.getElementById('themeBtn'); if(b){ b.innerHTML=THEME_IC[mode]; b.title='Tema: '+THEME_LBL[mode]+' (clic para cambiar)'; }
+  var b=document.getElementById('themeBtn'); if(b){ b.className='tema-sw'; b.setAttribute('role','switch'); b.setAttribute('aria-checked',isDarkNow()?'true':'false');   // v71: interruptor con perilla (el clic sigue: automático → claro → oscuro)
+    b.innerHTML='<span class="tema-sw-k">'+THEME_IC[mode]+'</span>'; b.title='Tema: '+THEME_LBL[mode]+' (clic para cambiar)'; b.setAttribute('aria-label','Tema: '+THEME_LBL[mode]); }
   document.querySelectorAll('.themeopt').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-th')===mode); });
   applyBrandLogos();
 }
