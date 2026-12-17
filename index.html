@@ -58,7 +58,20 @@
     -webkit-text-size-adjust:100%;
   }
   h1,h2,h3{margin:0; font-family:"Akshar","Century Gothic",system-ui,Arial,sans-serif; font-weight:600; letter-spacing:0}
-  /* ---------- INICIO (héroe de marca) ---------- */
+  /* ---------- INICIO: tarjeta de presentación a pantalla completa (saludo + imagen grande) ---------- */
+  body.homeOn main{padding:0}
+  body.homeOn .ctrls{display:none}
+  body.homeOn .homeHero{border:0; border-radius:0; box-shadow:none; min-height:calc(100vh - 128px); background:linear-gradient(158deg,#edf7f0 0%,#dcefe3 52%,#c7e4d0 100%)}
+  body.homeOn .hhBg{opacity:.55}
+  body.homeOn .hhGrid{display:block; min-height:calc(100vh - 128px)}
+  body.homeOn .hhL{position:relative; z-index:3; min-height:calc(100vh - 128px); max-width:min(640px,52vw); padding:40px clamp(28px,6vw,96px)}
+  body.homeOn .hhR{position:absolute; inset:0; z-index:1; background:none; display:block}
+  body.homeOn .hhStatue{position:absolute; right:0; bottom:0; height:100%; width:auto; max-width:none; mix-blend-mode:normal;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%); mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+  body.homeOn .relN{display:none}
+  body.homeOn .hhTitle{color:#0b2b26} body.homeOn .hhSlogan{color:#235347}
+  body.homeOn .homefoot{color:#557363}
+  @media(max-width:820px){ body.homeOn .hhL{max-width:none; padding:30px 24px 60px} body.homeOn .hhStatue{opacity:.3; right:50%; transform:translateX(50%)} }
   .homeHero{position:relative; border:1px solid var(--line); border-radius:20px; overflow:hidden;
     background:var(--card); box-shadow:var(--shadow); min-height:calc(100vh - 188px)}
   .hhBg{position:absolute; inset:0; background-image:var(--npat); background-size:170px; pointer-events:none; z-index:0}
@@ -109,11 +122,14 @@
   .mono{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
 
   /* ---------- LOGIN (siempre claro, estilo marca) ---------- */
-  #login{min-height:100vh; display:grid; grid-template-columns:minmax(360px,0.9fr) 1.1fr; color:#163832}
-  .loginL{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:40px 30px; background:#f4faf5; background-image:var(--npat); background-size:170px}
-  .loginCard{position:relative; background:#fff; border:1px solid #daf1de; border-radius:20px;
-    box-shadow:0 1px 2px rgba(5,31,32,.06),0 18px 50px rgba(5,31,32,.12); width:100%; max-width:400px; padding:34px 30px}
+  /* Login (opción A): la imagen ocupa toda la pantalla y el formulario flota encima, a la izquierda */
+  #login{position:relative; min-height:100vh; overflow:hidden; color:#163832;
+    background:linear-gradient(158deg,#edf7f0 0%,#dcefe3 52%,#c7e4d0 100%)}
+  .loginL{position:relative; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; width:min(560px,44vw); padding:40px 30px 40px clamp(24px,5vw,80px)}
+  .loginCard{position:relative; background:rgba(255,255,255,.94); border:1px solid #daf1de; border-radius:22px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    box-shadow:0 1px 2px rgba(5,31,32,.06),0 24px 60px rgba(5,31,32,.18); width:100%; max-width:410px; padding:34px 30px}
   .loginCard .apilado{width:118px; display:block; margin:0 auto 6px}
   .loginCard .slogan{text-align:center; color:#557363; font-size:12.5px; margin-bottom:24px}
   .loginCard .greet{font-family:"Akshar","Century Gothic",sans-serif; font-size:27px; font-weight:600; color:#163832; margin-bottom:3px}
@@ -124,13 +140,12 @@
   .loginFoot{margin-top:24px; text-align:center; color:#7b9487; font-size:11.5px; line-height:1.7}
   .loginFoot b{color:#235347; font-weight:700}
   /* panel derecho con la estatua */
-  .loginR{position:relative; overflow:hidden; padding:54px 56px;
-    background:linear-gradient(158deg,#edf7f0 0%,#dcefe3 52%,#c7e4d0 100%)}
+  .loginR{position:absolute; inset:0; z-index:1; overflow:hidden; padding:clamp(40px,7vh,80px) 56px 56px calc(min(560px,44vw) + 30px)}
   .loginR .hhead{font-family:"Akshar","Century Gothic",sans-serif; font-weight:700; line-height:1.03;
     font-size:clamp(34px,4.3vw,56px); color:#0b2b26; max-width:13ch; position:relative; z-index:2}
   .loginR .hsub{margin-top:14px; color:#2f6f5a; font-size:14px; position:relative; z-index:2}
-  .loginR .statue{position:absolute; right:-1%; bottom:0; width:min(70%,600px); height:auto; z-index:1; mix-blend-mode:multiply}
-  .loginR .bubble{position:absolute; left:56px; bottom:46px; z-index:3; display:flex; flex-direction:column; gap:9px; align-items:flex-start}
+  .loginR .statue{position:absolute; right:0; bottom:0; height:100%; width:auto; max-width:none; z-index:1; mix-blend-mode:multiply}
+  .loginR .bubble{position:absolute; left:calc(min(560px,44vw) + 30px); bottom:46px; z-index:3; display:flex; flex-direction:column; gap:9px; align-items:flex-start}
   .loginR .bchip{display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid #daf1de;
     border-radius:999px; padding:6px 15px 6px 7px; box-shadow:0 6px 18px rgba(5,31,32,.12); font-size:13px}
   .loginR .bchip .av{width:27px; height:27px; border-radius:50%; background:#235347; display:inline-flex; align-items:center; justify-content:center; color:#fff}
@@ -155,7 +170,7 @@
   .btn.acc{background:var(--accent)} .btn.acc:hover{background:var(--accent2)}
   .err{color:var(--red); font-size:13px; margin-top:12px; min-height:18px}
   .hint{font-size:11.5px;color:var(--muted);margin-top:16px;text-align:center;line-height:1.5}
-  @media(max-width:860px){ #login{grid-template-columns:1fr} .loginR{display:none} }
+  @media(max-width:860px){ .loginL{width:100%; padding:30px 18px} .loginR{padding:0} .loginR .hhead,.loginR .hsub,.loginR .bubble{display:none} .loginR .statue{opacity:.35; right:50%; transform:translateX(50%)} }
 
   /* ---------- APP SHELL ---------- */
   #app{display:none; padding-bottom:90px}
@@ -188,7 +203,7 @@
   .weeklabel{color:#fff;font-size:12.5px;text-align:center;min-width:150px}
   .weeklabel b{display:block;font-size:13px}
 
-  main{max-width:1100px; margin:0 auto; padding:14px}
+  main{max-width:none; margin:0 auto; padding:14px clamp(14px,2.2vw,32px)}   /* toda la pantalla */
   .cardgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:11px; align-items:start; margin-bottom:2px}
   .chartgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px; align-items:start}
   .chartpanel{cursor:pointer; transition:box-shadow .15s}
@@ -215,7 +230,13 @@
   .cndenom .fld{width:100%; padding:6px}
   @media(max-width:620px){ .conteogrid{grid-template-columns:repeat(2,1fr)} }
   /* ---- Arqueo (v46): tarjetas, sin aspecto de planilla ---- */
-  body.arqWide main{max-width:1440px}
+  body.arqWide main{max-width:none}
+  .acal{max-width:430px; margin-top:8px} .acalh{display:flex; align-items:center; gap:8px; margin-bottom:6px} .acalh b{min-width:120px; text-align:center}
+  .acalg{display:grid; grid-template-columns:repeat(7,1fr); gap:4px} .acald{font-size:11px; font-weight:700; color:var(--muted); text-align:center}
+  .acalc{position:relative; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:10px; height:40px; font:inherit; font-size:13px; opacity:.55}
+  .acalc.has{opacity:1; color:var(--ink); font-weight:700; border-color:#8EB69B; background:var(--field); cursor:pointer}
+  .acalc.has:hover{border-color:#235347} .acalc.on{background:#235347; color:#fff; border-color:#235347}
+  .acalc.hoy{box-shadow:inset 0 0 0 2px #8EB69B} .acalc small{position:absolute; top:2px; right:5px; font-size:9.5px; font-weight:700; color:#235347} .acalc.on small{color:#DAF1DE}
   .arqtabs{margin-top:10px}
   #arqBody .tbl th,#arqBody .tbl td{text-align:left} #arqBody .tbl td.mono,#arqBody .tbl th.r{text-align:right}
   .arqtool{display:flex; align-items:center; gap:8px; margin-bottom:10px}
@@ -430,6 +451,13 @@
   .dferb.on{background:#fdf0d8; color:var(--amber); border-color:var(--amber)}
   .dnotb.on{background:var(--chip); color:var(--accent); border-color:var(--accent)}
   .dferb:disabled,.dnotb:disabled{opacity:.5; cursor:default}
+  /* Encender / apagar como el interruptor del modo oscuro: Feriado (×2) y Mixto */
+  .dferb,.axmix{position:relative; padding:2px 7px 2px 30px!important; border-radius:999px!important; min-height:20px}
+  .dferb::before,.axmix::before{content:""; position:absolute; left:4px; top:50%; width:22px; height:13px; margin-top:-6.5px; border-radius:999px; background:#cfe3d6; transition:background .2s}
+  .dferb::after,.axmix::after{content:""; position:absolute; left:6px; top:50%; width:9px; height:9px; margin-top:-4.5px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(5,31,32,.3); transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+  .dferb.on::before{background:var(--amber)} .axmix.on::before{background:#8EB69B}
+  .dferb.on::after,.axmix.on::after{transform:translateX(9px)}
+  span.axmix.on{padding-left:30px!important}
   .drow.fer .dtot{color:var(--amber)}
   .dferl{font-size:10.5px; font-weight:700; color:var(--amber); margin:-3px 0 4px 2px}
   .dnote{margin:-2px 0 7px}
@@ -668,6 +696,17 @@
   .stat::before,.hqc::before{content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:4px; border-radius:16px 16px 0 0; background:linear-gradient(90deg,#235347,#8EB69B)}
   @media(max-width:520px){ .stat .v{font-size:16px} #themeBtn.tema-sw{width:48px; height:28px} #themeBtn .tema-sw-k{width:20px; height:20px} #themeBtn.tema-sw[aria-checked="true"] .tema-sw-k{transform:translateX(20px)} .topbar{gap:7px; padding:10px 10px} .topLogo{height:19px} .topLogoWrap{height:28px} }
   nav.tabs button{min-width:0}
+  nav.tabs{justify-content:center}
+  nav.tabs button{flex:0 0 auto; width:62px}
+  @media(max-width:860px){ nav.tabs{justify-content:flex-start; overflow-x:auto; scrollbar-width:none} nav.tabs::-webkit-scrollbar{display:none} nav.tabs button{width:52px} nav.tabs button .ic{width:40px; height:32px} }
+  nav.tabs button .ic{width:44px; height:36px; font-size:21px}
+  nav.tabs button .lbl{position:absolute; bottom:calc(100% + 8px); left:50%; transform:translate(-50%,4px); white-space:nowrap; background:#051F20; color:#DAF1DE; font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .12s,transform .12s; box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  nav.tabs button:hover .lbl, nav.tabs button:focus-visible .lbl{opacity:1; transform:translate(-50%,0)}
+  /* botones solo con ícono: el nombre aparece al pasar el cursor */
+  .icoOnly{position:relative}
+  .icoOnly > .ilbl{position:absolute; bottom:calc(100% + 7px); left:50%; transform:translate(-50%,3px); white-space:nowrap; background:#051F20; color:#DAF1DE; font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:7px; opacity:0; pointer-events:none; transition:opacity .12s,transform .12s; z-index:60; box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .icoOnly:hover > .ilbl, .icoOnly:focus-visible > .ilbl{opacity:1; transform:translate(-50%,0)}
+  header .icoOnly > .ilbl{bottom:auto; top:calc(100% + 7px)}
   @media(max-width:520px){ nav.tabs{padding-left:2px; padding-right:2px} nav.tabs button .ic{width:30px; height:26px} nav.tabs button{font-size:8.5px; overflow:hidden} }
   @media(max-width:440px){ .topbar > div:nth-child(2){display:none} }
   .stat .v,.hqc .v{font-family:"Akshar","Century Gothic",sans-serif}
@@ -748,9 +787,9 @@
       <span class="topLogoWrap"><img id="topLogo" class="topLogo" alt="NUMMEROS"></span>
       <div><b style="font-size:13px">GrupoVelasco</b> <span class="topVer" id="topVer" title="Versión del sistema"></span></div>
       <div class="who"><b id="whoName">—</b><span id="whoRole"></span></div>
-      <button class="logout" id="cambiarCajeroBtn" onclick="pedirCajero()" title="Cambio de turno: elegir otro cajero" style="display:none">Cambiar cajero</button>
+      <button class="logout" id="cambiarCajeroBtn" onclick="pedirCajero()" aria-label="Cambiar cajero" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:1.15em;height:1.15em;vertical-align:-.2em"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 8h5M19 5l3 3-3 3"/></svg> Cambiar cajero</button>
       <button class="logout" id="themeBtn" onclick="cycleTheme()" title="Tema" style="padding:8px 10px"></button>
-      <button class="logout" onclick="logout()">Salir</button>
+      <button class="logout" onclick="logout()" aria-label="Salir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:1.15em;height:1.15em;vertical-align:-.2em"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg> Salir</button>
     </div>
     <div class="ctrls" id="ctrls">
       <select id="branchSel" onchange="onBranch()"></select>
@@ -772,8 +811,6 @@
             <img id="homeLogo" class="hhLogo" alt="NUMMEROS by CONTAX">
             <h1 class="hhTitle" id="homeGreet">Hola.</h1>
             <div class="hhSlogan">Sistemas a la medida de tu empresa.</div>
-            <div class="hhMeta" id="homeMeta"></div>
-            <div class="hq" id="homeQuick"></div>
           </div>
           <div class="hhR">
             <svg class="relN" viewBox="0 0 546 728" aria-hidden="true"><path d="M0 427 L0 728 L136 728 L136 634 Z M410 0 L410 85 L546 292 L546 0 Z M0 0 L148 0 L410 458.5 L410 341 L546 548 L546 728 L401.71 728 L136 263 L136 379 L0 172 Z"/></svg>
@@ -981,10 +1018,10 @@
 
     <!-- ARQUEOS (solo admin) -->
     <section id="scrArq" class="scr">
-      <div class="panel">
+      <div class="panel" id="arqHead">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <h3 style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M6 3h12v18l-3-1.6-3 1.6-3-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg> Arqueos — GrupoVelasco</h3>
-          <button class="mini acc" style="margin-left:auto" onclick="newArqueo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M12 5v14M5 12h14"/></svg> Nuevo arqueo</button>
+          <h3 style="margin:0" id="arqHeadT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M6 3h12v18l-3-1.6-3 1.6-3-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg> Arqueos — GrupoVelasco</h3>
+          <button class="mini acc" style="margin-left:auto;display:none" onclick="newArqueo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M12 5v14M5 12h14"/></svg> Nuevo arqueo</button>
         </div>
         <div class="setpills arqtabs" id="arqTabs"></div>
         <div class="note" id="arqHelp" style="margin:8px 0 0">Historial de cierres de caja (desde 2026). Elige la sucursal y el mes.</div>
@@ -997,15 +1034,19 @@
   </main>
 
   <nav class="tabs" id="tabs">
-    <button data-scr="Home" class="on" onclick="showTab('Home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg></span>Inicio</button>
-    <button data-scr="Arq" id="tabArq" onclick="showTab('Arq')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M6 3h12v18l-3-1.6-3 1.6-3-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span>Arqueos</button>
-    <button data-scr="Week" onclick="showTab('Week')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span>Semana</button>
-    <button data-scr="Cal" onclick="showTab('Cal')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span>Calendario</button>
-    <button data-scr="Month" onclick="showTab('Month')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M4 20h17"/></svg></span>Resumen</button>
-    <button data-scr="Rep" onclick="showTab('Rep')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M4 20h16"/><path d="M4 15l5-5 4 3 7-8"/></svg></span>Tablero</button>
-    <button data-scr="Sched" id="tabSched" onclick="showTab('Sched')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.2h6V5H9z"/><path d="M8.5 11h7M8.5 15h5"/></svg></span>Horarios</button>
-    <button data-scr="Staff" onclick="showTab('Staff')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 6.2a3 3 0 0 1 0 5.6M16.5 19a5.5 5.5 0 0 0-2-4.3"/></svg></span>Personal</button>
-    <button data-scr="Set" onclick="showTab('Set')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ajustes</button>
+    <button data-scr="Home" class="on" onclick="showTab('Home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg></span><span class="lbl">Inicio</span></button>
+    <button data-scr="Arq" id="tabArq" onclick="showTab('Arq')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M6 3h12v18l-3-1.6-3 1.6-3-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="lbl">Arqueos</span></button>
+    <button data-scr="HArq" id="tabHArq" onclick="showTab('HArq')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl">Historial Arqueos</span></button>
+    <button data-scr="HGas" id="tabHGas" onclick="showTab('HGas')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14h2"/></svg></span><span class="lbl">Gastos</span></button>
+    <button data-scr="HOrd" id="tabHOrd" onclick="showTab('HOrd')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="lbl">Órdenes</span></button>
+    <button data-scr="HRen" id="tabHRen" onclick="showTab('HRen')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="lbl">Rendiciones</span></button>
+    <button data-scr="Week" onclick="showTab('Week')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="lbl">Semana</span></button>
+    <button data-scr="Cal" onclick="showTab('Cal')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="lbl">Calendario</span></button>
+    <button data-scr="Month" onclick="showTab('Month')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M4 20h17"/></svg></span><span class="lbl">Resumen</span></button>
+    <button data-scr="Rep" onclick="showTab('Rep')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><path d="M4 20h16"/><path d="M4 15l5-5 4 3 7-8"/></svg></span><span class="lbl">Tablero</span></button>
+    <button data-scr="Sched" id="tabSched" onclick="showTab('Sched')" style="display:none"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.2h6V5H9z"/><path d="M8.5 11h7M8.5 15h5"/></svg></span><span class="lbl">Horarios</span></button>
+    <button data-scr="Staff" onclick="showTab('Staff')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 6.2a3 3 0 0 1 0 5.6M16.5 19a5.5 5.5 0 0 0-2-4.3"/></svg></span><span class="lbl">Personal</span></button>
+    <button data-scr="Set" onclick="showTab('Set')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-.15em"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="lbl">Ajustes</span></button>
   </nav>
 </div>
 
@@ -1053,7 +1094,7 @@ var BUILTIN_CLOUD = {
   space: 'principal',
   cfg: '{ "apiKey":"AIzaSyCQq_UHVhDXX2vTzMAY6ydgq7gaZcrjc2A", "authDomain":"contax-sistemas.firebaseapp.com", "projectId":"contax-sistemas", "storageBucket":"contax-sistemas.firebasestorage.app", "messagingSenderId":"110271075680", "appId":"1:110271075680:web:c12ce2fefb8ed97fa03a05", "measurementId":"G-JWF6ES2C4C" }'
 };
-var APP_VERSION = 'v71';
+var APP_VERSION = 'v72';
 
 /* ================= PERMISOS ================= */
 function isAdmin(){ return !!(session && session.level==='admin'); }
@@ -1448,7 +1489,7 @@ function startApp(){
   document.body.classList.toggle('esCaja', esCuentaCaja());   // los cajeros no ven reportes ni ventas
   var tv=document.getElementById('topVer'); if(tv) tv.textContent=APP_VERSION;
   iniciarAvisoVersion();
-  var nb=document.querySelector('button[onclick="newArqueo()"]'); if(nb) nb.style.display=puedeCrearArqueo()?'':'none';
+  var nb=document.querySelector('button[onclick="newArqueo()"]'); if(nb) nb.style.display='none';   // el arqueo nuevo se abre en la pestaña Arqueos
 
   // Sucursal accesible
   var sel=document.getElementById('branchSel');
@@ -1465,7 +1506,9 @@ function startApp(){
 
   document.getElementById('adminBox').style.display = isAdmin() ? 'block' : 'none';
   var ts=document.getElementById('tabSched'); if(ts) ts.style.display = canEditSchedule() ? '' : 'none';
-  var ta=document.getElementById('tabArq'); if(ta) ta.style.display = puedeArqueos() ? '' : 'none';
+  var ta=document.getElementById('tabArq'); if(ta) ta.style.display = (puedeArqueos() && puedeCrearArqueo()) ? '' : 'none';
+  ['tabHArq','tabHGas','tabHOrd'].forEach(function(t){ var b=document.getElementById(t); if(b) b.style.display = puedeArqueos() ? '' : 'none'; });
+  var trn=document.getElementById('tabHRen'); if(trn) trn.style.display = (puedeArqueos() && isAdmin()) ? '' : 'none';
   document.getElementById('monthPick').value = isoLocal(curMonday).slice(0,7);
 
   maybeAutoConnect();
@@ -3317,14 +3360,36 @@ function addUser(){
 
 /* ================= NAV ================= */
 var curScr='Home';
-function showTab(scr){
+/* Botones solo con ícono: si un botón tiene ícono y texto, el texto pasa a un globito que aparece al pasar el cursor */
+function iconizar(root){
+  (root||document).querySelectorAll('button.mini:not([data-ico]),button.logout:not([data-ico])').forEach(function(b){
+    b.setAttribute('data-ico','1');
+    if(!b.querySelector('svg') || b.id==='themeBtn') return;
+    var txt=''; Array.prototype.slice.call(b.childNodes).forEach(function(n){
+      if(n.nodeType===3){ txt+=n.textContent; n.remove(); }
+      else if(n.nodeType===1 && n.tagName!=='svg' && !n.querySelector('svg')){ txt+=' '+n.textContent; n.remove(); } });
+    txt=txt.replace(/\s+/g,' ').trim(); if(!txt) return;
+    var ICO={xls:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',prn:'<path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'};
+    var k=/excel/i.test(txt)?'xls':(/pdf/i.test(txt)?'pdf':(/imprim/i.test(txt)?'prn':''));
+    if(k){ var sv=b.querySelector('svg'); if(sv) sv.innerHTML=ICO[k]; }
+    b.classList.add('icoOnly'); b.setAttribute('aria-label',txt); b.removeAttribute('title');
+    var t=document.createElement('span'); t.className='ilbl'; t.textContent=txt; b.appendChild(t);
+  });
+}
+var _icoT=0; new MutationObserver(function(){ if(_icoT) return; _icoT=requestAnimationFrame(function(){ _icoT=0; iconizar(document); }); }).observe(document.documentElement,{childList:true,subtree:true});
+var ARQ_HIST={HArq:'arq',HGas:'gas',HOrd:'ord',HRen:'ren'}, arqVista='hoja';
+function showTab(scr, mantenerSel){
+  var navScr=scr;
+  if(ARQ_HIST[scr]){ if(!mantenerSel) arqSel=null; arqTab=ARQ_HIST[scr]; arqVista='hist'; if(arqTab==='ren') renVista='lista'; scr='Arq'; }
+  else if(scr==='Arq'){ arqVista='hoja'; arqSel=null; }
   curScr=scr;
   if(scr!=='Arq') document.body.classList.remove('arqWide');
+  document.body.classList.toggle('homeOn', scr==='Home');
   ['Home','Week','Cal','Month','Rep','Sched','Staff','Arq','Set'].forEach(function(s){
     document.getElementById('scr'+s).classList.toggle('on', s===scr);
   });
   document.querySelectorAll('#tabs button').forEach(function(btn){
-    btn.classList.toggle('on', btn.getAttribute('data-scr')===scr);
+    btn.classList.toggle('on', btn.getAttribute('data-scr')===navScr);
   });
   // ocultar controles de semana fuera de la pestaña Semana/Horarios
   document.getElementById('weekNav').style.visibility = (scr==='Week'||scr==='Sched') ? 'visible' : 'hidden';
@@ -3611,14 +3676,37 @@ async function renPDF(id){
   try{ var pdf=await pdfDeHTML('Rendición de caja Nº '+r.nro,'GrupoVelasco SRL · '+fullDate(r.fecha)+' · '+(r.items||[]).length+' cierres',renDetalleHTML(r)); pdf.save('Rendicion_'+r.nro+'_'+r.fecha+'.pdf'); }
   catch(e){ alert('No se pudo armar el PDF: '+e.message); }
 }
-function setArqDia(d){ arqDia=d; renderArqueos(); }
+function setArqDia(d){ arqDia=(arqDia===d?'':d); renderArqueos(); }
+/* Calendario del historial: se elige el mes con las flechas y el día tocando el calendario (los días con arqueos están marcados) */
+function arqCalHTML(meses, ym, mesArr){
+  var p=ym.split('-'), y=+p[0], m=+p[1]-1, i=meses.indexOf(ym), prev=meses[i+1], next=meses[i-1];
+  var cnt={}; mesArr.forEach(function(a){ cnt[a.fecha]=(cnt[a.fecha]||0)+1; });
+  var first=new Date(y,m,1), off=(first.getDay()+6)%7, dim=new Date(y,m+1,0).getDate(), hoy=today();
+  var h='<div class="acal"><div class="acalh"><button class="mini" '+(prev?'onclick="setArqMes(\''+prev+'\')"':'disabled')+' aria-label="Mes anterior">‹</button><b>'+MONTHS[m]+' '+y+'</b><button class="mini" '+(next?'onclick="setArqMes(\''+next+'\')"':'disabled')+' aria-label="Mes siguiente">›</button>'
+    +'<button class="mini'+(arqDia?'':' acc')+'" style="margin-left:auto" onclick="setArqDia(\'\')">Todo el mes ('+mesArr.length+')</button></div><div class="acalg">';
+  ['Lu','Ma','Mi','Ju','Vi','Sá','Do'].forEach(function(d){ h+='<span class="acald">'+d+'</span>'; });
+  for(var k=0;k<off;k++) h+='<span></span>';
+  for(var d=1; d<=dim; d++){ var ds=y+'-'+pad(m+1)+'-'+pad(d), n=cnt[ds]||0;
+    h+='<button class="acalc'+(n?' has':'')+(ds===arqDia?' on':'')+(ds===hoy?' hoy':'')+'" '+(n?'onclick="setArqDia(\''+ds+'\')"':'disabled')+' title="'+(n?n+' arqueo'+(n>1?'s':''):'Sin arqueos')+'">'+d+(n?'<small>'+n+'</small>':'')+'</button>'; }
+  return h+'</div></div>';
+}
 function setArqF(k,v){ if(k==='m') arqFMarca=v; else arqFCanal=v; renderArqueos(); }
 function arqListHide(hide){
   ['arqTabs','arqSucPills','arqMesPills','arqStrip','arqHelp'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display=hide?'none':''; });
 }
+function borradorUsado(p){ return !!(p && ((p.ordenes||[]).some(ordUsada) || (p.gastos||[]).some(function(g){return g.g||num(g.t);}) || (p.cch||[]).some(function(g){return g.g||num(g.t);}) || Object.keys(p.conteo||{}).length || Object.keys(p.peya||{}).length || num(p.ventasGerente))); }
 async function renderArqueos(){
   if(!document.getElementById('arqBody')) return;
-  var body=document.getElementById('arqBody');
+  var body=document.getElementById('arqBody'), head=document.getElementById('arqHead');
+  if(arqVista==='hoja' && !puedeCrearArqueo()) arqVista='hist';
+  if(head) head.style.display = arqVista==='hoja' ? 'none' : '';
+  var ht=document.getElementById('arqHeadT'); if(ht) ht.innerHTML=ARQ_IC[arqTab]+' '+({arq:'Historial de arqueos',gas:'Gastos',ord:'Órdenes',ren:'Rendiciones'}[arqTab]||'Arqueos');
+  if(arqVista==='hoja'){
+    if(arqMode==='new' && draft && !arqRO){ arqListHide(true); document.body.classList.add('arqWide'); body.innerHTML=arqSheetHTML(draft); arqBind(); arqRender(); arqColApply(); return; }
+    draft=null; arqRO=false; return newArqueo(true);
+  }
+  // historial: si había un arqueo a medio llenar, queda guardado en este equipo para seguirlo al volver a "Arqueos"
+  if(arqMode==='new' && draft && !arqRO){ guardarBorrador(); arqMode='list'; draft=null; }
   if(arqMode==='new'){
     arqListHide(true); document.body.classList.add('arqWide');
     body.innerHTML=arqSheetHTML(draft);
@@ -3635,6 +3723,7 @@ async function renderArqueos(){
     arqSel=null;
   }
   arqListHide(false); document.body.classList.remove('arqWide'); draft=null; arqRO=false;
+  document.getElementById('arqTabs').style.display='none';
   document.getElementById('arqTabs').innerHTML=[['arq','Historial Arqueos'],['gas','Historial Gastos'],['ord','Historial Órdenes']].concat(isAdmin()?[['ren','Rendiciones']]:[]).map(function(t){
     return '<button class="'+(arqTab===t[0]?'on':'')+'" onclick="setArqTab(\''+t[0]+'\')">'+ARQ_IC[t[0]]+' '+t[1]+'</button>'; }).join('');
   if(arqTab==='ren'){
@@ -3648,21 +3737,20 @@ async function renderArqueos(){
   var arr;
   try{ arr=await loadArqSuc(arqSuc); }
   catch(e){ body.innerHTML='<div class="empty">No se pudo leer de la nube.<br>'+esc(e.message)+'</div>'; return; }
-  if(arqTab==='ren' || arqSel || arqMode==='new') return;   // mientras cargaba, se cambió de vista
+  if(arqTab==='ren' || arqSel || arqMode==='new' || arqVista!=='hist') return;   // mientras cargaba, se cambió de vista
   if(cajaDesde()){ var cd=cajaDesde(); arr=arr.filter(function(a){ return a.fecha>=cd; }); }
   if(!arr.length){ body.innerHTML='<div class="empty"><img class="cl" src="assets/nummeros/clasicos/pitagoras-inventario.jpg?v=44" alt="" loading="lazy">'+(cajaDesde()?'No hay arqueos en los últimos '+CAJA_DIAS+' días.':'Esta sucursal aún no tiene arqueos registrados.')+'</div>'; return; }
   var meses=[], seen={};
   arr.forEach(function(a){ var ym=(a.fecha||'').slice(0,7); if(ym && !seen[ym]){seen[ym]=1; meses.push(ym);} });
   meses.sort().reverse();
   if(!arqYM || meses.indexOf(arqYM)<0) arqYM=meses[0];
-  document.getElementById('arqMesPills').innerHTML = meses.map(function(ym){
-    var p=ym.split('-'); var lbl=MONTHS[parseInt(p[1])-1]+' '+p[0];
-    return '<button class="'+(ym===arqYM?'on':'')+'" onclick="setArqMes(\''+ym+'\')">'+lbl+'</button>'; }).join('');
+  var _mesArr=arr.filter(function(a){ return (a.fecha||'').slice(0,7)===arqYM; });
+  document.getElementById('arqMesPills').innerHTML = arqCalHTML(meses, arqYM, _mesArr);
   var mes=arr.filter(function(a){ return (a.fecha||'').slice(0,7)===arqYM; });
   var dias=[]; mes.forEach(function(a){ if(dias.indexOf(a.fecha)<0) dias.push(a.fecha); }); dias.sort().reverse();
   if(arqDia && dias.indexOf(arqDia)<0) arqDia='';
   var sel=arqDia?mes.filter(function(a){return a.fecha===arqDia;}):mes;
-  var tool='<div class="arqtool"><label>Día</label><select class="fld" onchange="setArqDia(this.value)"><option value="">Todo el mes ('+mes.length+' arqueos)</option>'+dias.map(function(d){ return '<option value="'+d+'"'+(d===arqDia?' selected':'')+'>'+fullDate(d)+'</option>'; }).join('')+'</select></div>';
+  var tool='<div class="arqtool" style="display:none"><label>Día</label><select class="fld" onchange="setArqDia(this.value)"><option value="">Todo el mes ('+mes.length+' arqueos)</option>'+dias.map(function(d){ return '<option value="'+d+'"'+(d===arqDia?' selected':'')+'>'+fullDate(d)+'</option>'; }).join('')+'</select></div>';
   var h='';
   if(arqTab==='arq'){
     var vE=0,g=0,dsum=0; sel.forEach(function(a){ vE+=num(a.ventasExcel); g+=num(a.totalGastos); dsum+=num(a.difArqueo); });
@@ -3782,10 +3870,10 @@ function padRows(d){
 function ordUsada(o){ if(o.n) return true; for(var k in (o.a||{})){ if(num(o.a[k])) return true; } return false; }
 function guardarBorrador(){ if(!draft||arqRO) return; try{ localStorage.setItem(ARQ_DRAFT_KEY, JSON.stringify(draft)); }catch(e){} }
 function borrarBorrador(){ try{ localStorage.removeItem(ARQ_DRAFT_KEY); }catch(e){} }
-async function newArqueo(){
-  if(esCuentaCaja() && !session.operador){ pedirCajero(); return; }
+async function newArqueo(auto){
+  if(esCuentaCaja() && !session.operador){ document.getElementById('arqBody').innerHTML='<div class="empty">Elige quién está en caja para empezar el arqueo.</div>'; pedirCajero(); return; }
   var prev=null; try{ prev=JSON.parse(localStorage.getItem(ARQ_DRAFT_KEY)||'null'); }catch(e){}
-  if(prev && prev.ordenes && prev.ordenes.some(ordUsada) && confirm('Tienes un arqueo sin guardar (Nro '+(prev.nro||'—')+' · '+gvSucName(prev.suc)+').\n\nAceptar = continuar ese arqueo\nCancelar = empezar uno nuevo')){
+  if(prev && prev.ordenes && (auto ? borradorUsado(prev) : (prev.ordenes.some(ordUsada) && confirm('Tienes un arqueo sin guardar (Nro '+(prev.nro||'—')+' · '+gvSucName(prev.suc)+').\n\nAceptar = continuar ese arqueo\nCancelar = empezar uno nuevo')))){
     draft=prev; showLoader('Preparando el arqueo…'); draft.nro=await nextNro(draft.suc); hideLoader();
   } else {
     draft={suc:sucDefault(),fecha:fechaApertura(),nro:'',cajero:'',turnoIni:'',turnoFin:'',cajaChica:'',ventasGerente:'',ordenes:[],gastos:[],cch:[],peya:{},conteo:{},comentarios:''};
@@ -4661,7 +4749,7 @@ async function saveArqueo(btn){
     if(DB.config&&DB.config.gvMail&&DB.config.gvMail.url){ emailArqueoObj(doc).then(function(r){ toast(r.ok?'Correo enviado ✓':'Arqueo guardado, pero el correo no se envió: '+r.msg); }); }
     borrarBorrador();
     arqMode='list'; arqSuc=draft.suc; arqYM=draft.fecha.slice(0,7); arqSel=id; draft=null;
-    renderArqueos();
+    showTab('HArq',true);
   }catch(e){ hideLoader(); toast('No se pudo guardar: '+e.message); }
 }
 
@@ -4803,7 +4891,7 @@ async function vtDatos(r){
   });
   return {arqs:arqs,gas:gas,ord:ord};
 }
-function vtVer(id,suc){ arqTab='arq'; arqSuc=suc; arqSel=id; arqYM=null; showTab('Arq'); }
+function vtVer(id,suc){ arqTab='arq'; arqSuc=suc; arqSel=id; arqYM=null; showTab('HArq',true); }
 var VT_COLN={peya_efe:'Efectivo',peya_onl:'Online',yango:'Online',loc_efe:'Efectivo',loc_pos:'POS',loc_qr:'QR'};
 // --- tablas tipo lista (Semana y detalle de un día del Calendario)
 function vtLista(kind,D){
